@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Yosraim ❤️</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:
+    radial-gradient(circle at top,#8b1550,#25091d 55%,#070007);
+    overflow-x:hidden;
+}
+
+.page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px 15px;
+}
+
+.card{
+    width:92%;
+    max-width:650px;
+    padding:40px 25px;
+    text-align:center;
+    border-radius:30px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.2);
+    backdrop-filter:blur(15px);
+    box-shadow:0 25px 70px rgba(0,0,0,.5);
+}
+
+.heart{
+    font-size:75px;
+    animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+h1{
+    margin:15px 0;
+    font-size:clamp(40px,10vw,70px);
+    color:#ff9fc4;
+}
+
+.subtitle{
+    color:#f5dce7;
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+.photo{
+    width:min(80vw,300px);
+    height:min(80vw,300px);
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid white;
+    box-shadow:0 0 40px #ff397f;
+    display:block;
+    margin:0 auto 30px;
+}
+
+.text{
+    color:#f5dce7;
+    font-size:18px;
+    line-height:2;
+    margin-bottom:30px;
+}
+
+button{
+    border:0;
+    padding:15px 28px;
+    border-radius:50px;
+    background:linear-gradient(135deg,#ff397f,#ff78aa);
+    color:white;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 10px 30px rgba(255,40,120,.4);
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+#message{
+    display:none;
+    margin-top:30px;
+    padding:25px;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
+    color:#f5dce7;
+    font-size:17px;
+    line-height:2;
+}
+
+#musicText{
+    margin-top:18px;
+    color:#dcb8ca;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="card">
+
+    <div class="heart">
+        ❤️
+    </div>
+
+    <h1>
+        Yosraim
+    </h1>
+
+    <p class="subtitle">
+        A little surprise made just for you ❤️
+    </p>
+
+    <img
+        src="love.jpg"
+        alt="Yosraim"
+        class="photo"
+    >
+
+    <p class="text">
+        Sometimes words are not enough
+        to explain what someone means to us.
+
+        <br><br>
+
+        So I made this little place
+        just for you. ❤️
+    </p>
+
+    <button id="openButton">
+        💌 A Little Message For You
+    </button>
+
+    <div id="message">
+
+        <h2>
+            For You ❤️
+        </h2>
+
+        <br>
+
+        Yosraim...
+
+        <br><br>
+
+        You are one of those beautiful
+        surprises that life gives us.
+
+        <br><br>
+
+        I hope this little surprise
+        makes you smile.
+
+        <br><br>
+
+        Because your smile is worth it. ❤️
+
+        <br><br>
+
+        <button onclick="location.href='surprise.html'">
+            ❤️ Continue
+        </button>
+
+    </div>
+
+    <p id="musicText">
+        🎵 Tap the button to start the music
+    </p>
+
+</div>
+
+</div>
+
+
+<audio id="music" loop>
+
+    <source
+        src="love.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<script>
+
+const button =
+document.getElementById("openButton");
+
+const message =
+document.getElementById("message");
+
+const music =
+document.getElementById("music");
+
+const musicText =
+document.getElementById("musicText");
+
+
+button.addEventListener("click",function(){
+
+    message.style.display="block";
+
+    music.play()
+    .then(function(){
+
+        musicText.textContent =
+        "🎵 Playing our little song ❤️";
+
+    })
+    .catch(function(){
+
+        musicText.textContent =
+        "🎵 Music could not play";
+
+    });
+
+    button.textContent =
+    "❤️ Message Opened";
+
+});
+
+</script>
+
+</body>
+</html>

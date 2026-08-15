@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    color:white;
+    background:
+    radial-gradient(circle at top,#8b1550,#25091d 55%,#070007);
+    overflow-x:hidden;
+}
+
+/* HERO */
+
+section{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:80px 20px;
+}
+
+.hero{
+    text-align:center;
+}
+
+.hero-heart{
+    font-size:90px;
+    animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+}
+
+.hero h1{
+    margin:25px 0;
+
+    font-size:clamp(42px,10vw,75px);
+
+    color:#ff9fc4;
+}
+
+.hero p{
+    font-size:19px;
+    line-height:2;
+    color:#f5dce7;
+}
+
+.scroll{
+    margin-top:45px;
+    color:#ff9fc4;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(12px);
+    }
+
+}
+
+
+/* CARD */
+
+.card{
+    width:100%;
+    max-width:700px;
+
+    padding:45px 25px;
+
+    text-align:center;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(15px);
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.5);
+}
+
+.card-heart{
+    font-size:70px;
+
+    animation:beat 1.2s infinite;
+}
+
+.card h2{
+    margin:20px 0;
+
+    font-size:clamp(35px,8vw,55px);
+
+    color:#ff9fc4;
+}
+
+.card p{
+    font-size:18px;
+
+    line-height:2;
+
+    color:#f5dce7;
+}
+
+
+/* PHOTOS */
+
+.gallery{
+    display:block;
+    text-align:center;
+}
+
+.gallery h2{
+    font-size:clamp(35px,8vw,55px);
+    color:#ff9fc4;
+}
+
+.gallery > p{
+    margin:20px 0 40px;
+    color:#e7ccd8;
+}
+
+.photos{
+    width:100%;
+    max-width:900px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:25px;
+}
+
+.photo-card{
+    padding:7px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    overflow:hidden;
+}
+
+.photo-card img{
+    width:100%;
+
+    height:420px;
+
+    object-fit:cover;
+
+    display:block;
+
+    border-radius:20px;
+
+    transition:.5s;
+}
+
+.photo-card img:hover{
+    transform:scale(1.05);
+}
+
+.photo-card p{
+    padding:15px;
+
+    color:#f5dce7;
+}
+
+
+/* LETTER */
+
+.letter{
+    text-align:center;
+}
+
+.letter-text{
+    margin-top:25px;
+
+    min-height:250px;
+
+    color:#f5dce7;
+
+    font-size:18px;
+
+    line-height:2;
+
+    white-space:pre-line;
+}
+
+#openHeart{
+    display:none;
+
+    margin-top:25px;
+
+    padding:15px 28px;
+
+    border:0;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff397f,
+        #ff78aa
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+#secret{
+    display:none;
+
+    margin-top:25px;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:rgba(255,40,120,.1);
+
+    color:#f5dce7;
+
+    line-height:2;
+
+    animation:appear 1s ease;
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* MUSIC */
+
+.music-box{
+    position:fixed;
+
+    top:15px;
+    right:15px;
+
+    z-index:100;
+
+    padding:12px;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.1);
+
+    border:1px solid rgba(255,255,255,.2);
+
+    backdrop-filter:blur(10px);
+}
+
+#musicButton{
+    border:0;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+    background:#ff397f;
+
+    color:white;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+
+/* FINAL */
+
+.final{
+    text-align:center;
+}
+
+.final h2{
+    font-size:clamp(45px,10vw,75px);
+    color:#ff9fc4;
+}
+
+.final p{
+    margin-top:25px;
+
+    color:#f5dce7;
+
+    font-size:18px;
+
+    line-height:2;
+}
+
+#forever{
+    margin-top:35px;
+
+    padding:16px 30px;
+
+    border:0;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+        135deg,
+        #ff397f,
+        #ff78aa
+    );
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+
+/* END */
+
+#endScreen{
+    position:fixed;
+
+    inset:0;
+
+    z-index:1000;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:20px;
+
+    background:
+    radial-gradient(
+        circle,
+        #5b0d3b,
+        #070007 75%
+    );
+}
+
+#endScreen.show{
+    display:flex;
+}
+
+.end-content{
+    max-width:650px;
+}
+
+.end-heart{
+    font-size:90px;
+
+    animation:beat 1.2s infinite;
+}
+
+.end-content h2{
+    margin:25px 0;
+
+    font-size:clamp(38px,8vw,65px);
+
+    color:#ff9fc4;
+}
+
+.end-content p{
+    color:#f5dce7;
+
+    font-size:18px;
+
+    line-height:2;
+}
+
+.restart{
+    margin-top:30px;
+
+    padding:13px 25px;
+
+    border:1px solid #ff75a9;
+
+    border-radius:50px;
+
+    background:rgba(255,40,120,.15);
+
+    color:white;
+
+    cursor:pointer;
+}
+
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    .photos{
+        grid-template-columns:1fr;
+    }
+
+    .photo-card img{
+        height:430px;
+    }
+
+    .music-box{
+        top:10px;
+        right:10px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- MUSIC -->
+
+<div class="music-box">
+
+    <button id="musicButton">
+        ▶️ Play Music
+    </button>
+
+</div>
+
+
+<audio id="music" loop>
+
+    <source
+        src="love.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="hero-heart">
+            ❤️
+        </div>
+
+        <h1>
+            This Is For You
+        </h1>
+
+        <p>
+            One little website...
+            <br>
+            made with a lot of feelings. ❤️
+        </p>
+
+        <div class="scroll">
+            ↓ Keep scrolling ↓
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MESSAGE -->
+
+<section>
+
+    <div class="card">
+
+        <div class="card-heart">
+            💖
+        </div>
+
+        <h2>
+            Yosraim
+        </h2>
+
+        <p>
+
+            Some people make
+            ordinary moments special.
+
+            <br><br>
+
+            Some people make us smile
+            without even trying.
+
+            <br><br>
+
+            And some people simply
+            become important to us.
+
+            <br><br>
+
+            You are one of those people. ❤️
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- PHOTOS -->
+
+<section class="gallery">
+
+    <h2>
+        Our Little Memories 📸
+    </h2>
+
+    <p>
+        A few memories worth keeping forever. ❤️
+    </p>
+
+
+    <div class="photos">
+
+
+        <div class="photo-card">
+
+            <img
+                src="photo1.jpg"
+                alt="Memory 1">
+
+            <p>
+                A beautiful moment ❤️
+            </p>
+
+        </div>
+
+
+        <div class="photo-card">
+
+            <img
+                src="photo2.jpg"
+                alt="Memory 2">
+
+            <p>
+                Another beautiful memory 💖
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- LETTER -->
+
+<section class="letter">
+
+    <div class="card">
+
+        <div class="card-heart">
+            💌
+        </div>
+
+        <h2>
+            A Letter For You
+        </h2>
+
+        <div
+            class="letter-text"
+            id="letterText">
+        </div>
+
+
+        <button id="openHeart">
+            💌 Open My Heart
+        </button>
+
+
+        <div id="secret">
+
+            Yosraim... ❤️
+
+            <br><br>
+
+            I don't always know
+            the perfect words.
+
+            <br><br>
+
+            But I hope you always know
+            that you are special.
+
+            <br><br>
+
+            Thank you for being
+            part of this little story.
+
+            <br><br>
+
+            And if I had to choose again...
+
+            <br><br>
+
+            I would still choose you. ❤️
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <div>
+
+        <div class="hero-heart">
+            💗
+        </div>
+
+        <h2>
+            Yosraim
+        </h2>
+
+        <p>
+
+            I hope this little surprise
+            made you smile.
+
+            <br><br>
+
+            Because you deserve
+            beautiful moments. ❤️
+
+        </p>
+
+
+        <button id="forever">
+            Forever? ❤️
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- END -->
+
+<div id="endScreen">
+
+    <div class="end-content">
+
+        <div class="end-heart">
+            ❤️
+        </div>
+
+        <h2>
+            I would choose you,
+            again and again.
+        </h2>
+
+        <p>
+            No matter where life takes us...
+        </p>
+
+        <button
+            class="restart"
+            id="restart">
+
+            ↻ Start Again
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/* MUSIC */
+
+const music =
+document.getElementById("music");
+
+const musicButton =
+document.getElementById("musicButton");
+
+
+musicButton.addEventListener(
+    "click",
+    function(){
+
+        if(music.paused){
+
+            music.play()
+            .then(function(){
+
+                musicButton.textContent =
+                "⏸️ Pause Music";
+
+            })
+            .catch(function(){
+
+                musicButton.textContent =
+                "❌ Music Error";
+
+            });
+
+        }
+        else{
+
+            music.pause();
+
+            musicButton.textContent =
+            "▶️ Play Music";
+
+        }
+
+    }
+);
+
+
+/* LETTER */
+
+const message =
+
+`Yosraim...
+
+Sometimes a simple message
+is not enough.
+
+So I made this little website
+just for you.
+
+I hope it makes you smile.
+
+I hope it reminds you
+that someone thought about you
+while creating every little part
+of this page.
+
+You are special. ❤️`;
+
+
+const letterText =
+document.getElementById("letterText");
+
+const openHeart =
+document.getElementById("openHeart");
+
+let position = 0;
+
+
+function typeMessage(){
+
+    if(position < message.length){
+
+        letterText.textContent +=
+        message.charAt(position);
+
+        position++;
+
+        setTimeout(
+            typeMessage,
+            45
+        );
+
+    }
+    else{
+
+        openHeart.style.display =
+        "inline-block";
+
+    }
+
+}
+
+
+setTimeout(
+    typeMessage,
+    800
+);
+
+
+/* SECRET MESSAGE */
+
+openHeart.addEventListener(
+    "click",
+    function(){
+
+        document.getElementById(
+            "secret"
+        ).style.display =
+        "block";
+
+        openHeart.style.display =
+        "none";
+
+    }
+);
+
+
+/* FINAL */
+
+const forever =
+document.getElementById("forever");
+
+const endScreen =
+document.getElementById("endScreen");
+
+const restart =
+document.getElementById("restart");
+
+
+forever.addEventListener(
+    "click",
+    function(){
+
+        endScreen.classList.add("show");
+
+    }
+);
+
+
+restart.addEventListener(
+    "click",
+    function(){
+
+        window.location.href =
+        "index.html";
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
